@@ -1,0 +1,38 @@
+<svg width="600" height="380" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="castIllustrationTitle">
+  <title id="castIllustrationTitle">Cricfy tv streaming from a phone to a TV</title>
+
+  <ellipse cx="300" cy="330" rx="230" ry="18" fill="#121826" opacity="0.06"/>
+
+  <!-- TV -->
+  <rect x="40" y="40" width="360" height="222" rx="18" fill="#121826"/>
+  <rect x="62" y="62" width="316" height="178" rx="8" fill="#E9F1FB"/>
+  <rect x="62" y="62" width="316" height="178" rx="8" fill="url(#screenGlow)"/>
+  <rect x="176" y="262" width="88" height="14" rx="7" fill="#121826"/>
+  <rect x="150" y="272" width="140" height="10" rx="5" fill="#121826"/>
+
+  <!-- play glyph on TV -->
+  <path d="M204 118C204 112.9 209.6 109.8 213.9 112.5L266 145.5C270 148 270 153.8 266 156.3L213.9 189.3C209.6 192 204 188.9 204 183.8V118Z" fill="#22C55E"/>
+
+  <!-- signal arcs from TV to phone -->
+  <path d="M400 96C425 84 452 84 476 98" stroke="#22C55E" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M400 76C433 58 470 58 502 78" stroke="#22C55E" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M400 56C441 32 488 32 528 58" stroke="#22C55E" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.28"/>
+
+  <!-- phone -->
+  <rect x="452" y="96" width="112" height="222" rx="22" fill="#121826"/>
+  <rect x="464" y="120" width="88" height="150" rx="6" fill="#E9F1FB"/>
+  <rect x="464" y="120" width="88" height="150" rx="6" fill="url(#screenGlow)"/>
+  <circle cx="508" cy="291" r="9" fill="#F5F7FA"/>
+  <path d="M496 178C496 174.7 499.6 172.7 502.4 174.4L521 185.7C523.6 187.3 523.6 191.1 521 192.7L502.4 204C499.6 205.7 496 203.7 496 200.4V178Z" fill="#22C55E"/>
+
+  <!-- live badge -->
+  <circle cx="368" cy="58" r="12" fill="#E63946"/>
+  <circle cx="368" cy="58" r="12" fill="none" stroke="#F5F7FA" stroke-width="2.5"/>
+
+  <defs>
+    <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22C55E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#121826" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

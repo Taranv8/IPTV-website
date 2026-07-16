@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="Cricfy tvLogoTitle">
+  <title id="Cricfy tvLogoTitle">Cricfy tv app icon</title>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#121826"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#nc-grad)" fill-opacity="0.35"/>
+  <defs>
+    <linearGradient id="nc-grad" x1="4" y1="4" x2="124" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#121826" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 40C50 37.24 53.11 35.62 55.36 37.2L84.9 57.86C86.8 59.2 86.8 62.02 84.9 63.36L55.36 84.02C53.11 85.6 50 83.98 50 81.22V40Z" fill="#F5F7FA"/>
+  <path d="M74 32C79.5 35.2 83.2 38.9 86.4 44.4" stroke="#22C55E" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M82 24C90.6 28.9 96.9 35.2 101.8 43.8" stroke="#22C55E" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+</svg>
