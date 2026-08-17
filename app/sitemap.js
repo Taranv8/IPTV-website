@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const siteUrl = "https://www.Cricfy tv-app.example";
+  const siteUrl = "https://cricfytv.shop";
 
   return [
     {
