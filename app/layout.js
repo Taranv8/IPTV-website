@@ -1,6 +1,6 @@
 import "./globals.css";
 
-const siteUrl = "https://www.Cricfytv-app.example";
+const siteUrl = "https://cricfytv.shop";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

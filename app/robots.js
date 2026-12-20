@@ -1,5 +1,5 @@
 export default function robots() {
-  const siteUrl = "https://www.Cricfy tv-app.example";
+  const siteUrl = "https://cricfytv.shop";
 
   return {
     rules: {
