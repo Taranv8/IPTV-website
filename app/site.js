@@ -1,6 +1,6 @@
 export const APP_NAME = "cricfy TV";
 // Put your real domain here. Spaces or brackets will break the build.
-export const SITE_URL = "https://iptvtv.shop";
+export const SITE_URL = "https://cricfy-tv-app.vercel.app";
 export const LOGO = "/cricfy.webp";
 export const VERSION = "3.4.2";
 export const SIZE = "18 MB";
