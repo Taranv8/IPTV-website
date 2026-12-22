@@ -1,4 +1,4 @@
-# Cricfy tv — App Download Site
+# Cric tv — App Download Site
 
 A simple, SEO-friendly Next.js (App Router) landing page for downloading an Android
 APK. Built with plain CSS (no UI framework needed), fully static/prerendered pages,
