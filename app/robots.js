@@ -1,11 +1,5 @@
-export default function robots() {
-  const siteUrl = "https://cricfytv.shop";
+import { SITE_URL } from "./site";
 
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
-  };
+export default function robots() {
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_URL}/sitemap.xml` };
 }

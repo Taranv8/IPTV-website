@@ -1,429 +1,262 @@
 import Image from "next/image";
+import { APP_NAME, LOGO, VERSION, SIZE, UPDATED, DOWNLOAD_URL } from "./site";
 
-const DOWNLOAD_URL =
-  "https://www.dropbox.com/scl/fi/mu8awrwj9cg6zghfka5sy/app-release.apk?rlkey=kz6jsfxm5wxjwuiw31eypvwok&st=xxshbb8j&e=1&dl=1";
+const line = { strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", fill: "none", stroke: "currentColor" };
 
-function DownloadIcon() {
+function Icon({ d, size }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path
-        d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+      <path d={d} {...line} />
     </svg>
   );
 }
 
-function PlusIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="12" height="12">
-      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-// SVG icons for features (added a few new ones to match IPTV terms)
-const featureIcons = {
-  bufferless: (
-    <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  switch: (
-    <path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  health: (
-    <path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  epg: (
-    <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm5 15h6M12 17v4M4 10h16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  layout: (
-    <path d="M4 3h6v18H4V3zm10 0h6v12h-6V3zm0 14h6v4h-6v-4z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  search: (
-    <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  security: (
-    <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Zm-2.5 8.5L11 13l3.5-4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  update: (
-    <path d="M4 4v5h5M4 4l2.5-2.5M20 20v-5h-5M20 20l-2.5 2.5M12 2v4m0 12v4M2 12h4m12 0h4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  device: (
-    <path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 15h4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  personalise: (
-    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 4a2 2 0 1 1-2 2 2 2 0 0 1 2-2zm0 16a8 8 0 0 1-5.66-2.34L12 14l5.66 5.66A8 8 0 0 1 12 22z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-  crash: (
-    <path d="M12 2v4m0 12v4M2 12h4m12 0h4M6.34 6.34l2.83 2.83m5.66 0 2.83-2.83M6.34 17.66l2.83-2.83m5.66 0 2.83 2.83" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-  ),
-};
+const DOWNLOAD_ICON = "M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2";
+const TV = "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm5 15h6M12 17v4";
+const PHONE = "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 15h4";
 
 const features = [
-  {
-    icon: "bufferless",
-    title: "Smooth Playback on Any Speed",
-    text: "Adaptive bitrate automatically adjusts video quality to match your Wi-Fi or mobile data, cutting down on constant buffering and pauses.",
-  },
-  {
-    icon: "switch",
-    title: "Automatic Backup Streams",
-    text: "Channels come with fallback sources. If the main stream drops out, the app switches to a backup link so your show stays on.",
-  },
-  {
-    icon: "health",
-    title: "Live Source Monitoring",
-    text: "Quiet checks test available streams automatically, helping the app pick a steady feed before you hit play.",
-  },
-  {
-    icon: "epg",
-    title: "Built-In TV Guide (EPG)",
-    text: "Check what is airing now and see what is coming up next using a familiar program guide layout across your channels.",
-  },
-  {
-    icon: "layout",
-    title: "List or Grid View",
-    text: "Browse channels the way you prefer. Stick with a quick, compact list or switch to a card grid sorted by category.",
-  },
-  {
-    icon: "search",
-    title: "Fast Search & Channel Numbers",
-    text: "Narrow channels by category or language, type a name in search, or punch in a channel number on the keypad to jump straight there.",
-  },
-  {
-    icon: "security",
-    title: "Safer Connections",
-    text: "Built-in SSL certificate pinning and root detection help protect your traffic from tampering and unwanted interception.",
-  },
-  {
-    icon: "update",
-    title: "Easy In-App Updates",
-    text: "Because Cricfy TV is distributed directly, it checks for new versions on launch and brings bug fixes and updates straight to your screen.",
-  },
-  {
-    icon: "device",
-    title: "Made for Touchscreens & Remotes",
-    text: "Auto-rotate keeps phone and tablet viewing comfortable, while the big-screen layout makes navigating on Google TV or Firestick easy with a remote.",
-  },
-  {
-    icon: "personalise",
-    title: "Custom Look & Saved Settings",
-    text: "Pick light or dark mode, choose fonts you like to read, and save your layout. Your preferences stay put the next time you open the app.",
-  },
-  {
-    icon: "crash",
-    title: "Fewer Crashes, Faster Recovery",
-    text: "Error handling catches playback hiccups and keeps the app steady instead of kicking you back to your home screen.",
-  },
+  ["A TV guide that’s built in", "See what’s on now and what’s coming next, without opening another app.", TV + "M4 10h16"],
+  ["Find a channel fast", "Search by name, filter by language or category, or just type the channel number.", "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35"],
+  ["Copes with weak internet", "When your Wi-Fi or mobile signal dips, the picture quality adjusts to keep things playing.", "M13 2 4 14h6l-1 8 9-12h-6l1-8Z"],
+  ["Backup links", "If one stream drops in the middle of a show, the app moves to another source for you.", "M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"],
+  ["Stream health checks", "The app keeps an eye on which sources are working, so dead links bother you less.", "M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"],
+  ["Comfortable on any screen", "It rotates with your phone and works properly with a TV remote.", PHONE],
+  ["List or grid, your call", "Stick with a simple channel list or switch to big category cards on a TV.", "M4 3h6v18H4V3zm10 0h6v12h-6V3zm0 14h6v4h-6v-4z"],
+  ["Make it yours", "Pick light or dark mode and a font you find easy to read. Your choices are saved.", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0v20"],
+  ["Update alerts", "When a new version is out, the app tells you as soon as you open it.", "M12 3v12m0-12-5 5m5-5 5 5M5 21h14"],
+  ["Extra connection security", "SSL pinning and root detection help protect the app from tampering and snooping.", "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Zm-2.5 8.5L11 13l3.5-4"],
+  ["Handles playback errors", "A stream hiccup is dealt with inside the app instead of throwing you back to the home screen.", "M12 2v4m0 12v4M2 12h4m12 0h4M6 6l3 3m6 6 3 3M6 18l3-3m6-6 3-3"],
+];
+
+const devices = [
+  ["Firestick and Fire TV", "Fire OS models only", DOWNLOAD_ICON],
+  ["Google TV and Android TV", "Easy to use with a remote", TV],
+  ["Android phones and tablets", "Android 7.0 or newer", PHONE],
 ];
 
 const steps = [
-  {
-    title: "Download the APK file",
-    text: "Hit the “Download APK Free” button at the top of this page to save app-release.apk to your device.",
-  },
-  {
-    title: "Turn on unknown app installs",
-    text: "Open Settings › Apps › Special access › Install unknown apps, pick your browser or file manager, and flip the switch on.",
-  },
-  {
-    title: "Open the file",
-    text: "Check your browser’s Downloads folder or pull down your notification bar and tap app-release.apk.",
-  },
-  {
-    title: "Finish installing",
-    text: "Tap “Install” when Android asks you to confirm. It only takes a few seconds.",
-  },
-  {
-    title: "Launch the app",
-    text: "Tap “Open” right after setup finishes, or look for the Cricfy TV icon on your home screen or app drawer.",
-  },
-];
-
-const compatDevices = [
-  {
-    label: "Android Phones & Tablets",
-    sub: "Android 7.0 or newer",
-    icon: (
-      <path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 15h4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-    ),
-  },
-  {
-    label: "Google TV & Android TV",
-    sub: "Works with your TV remote",
-    icon: (
-      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm5 15h6M12 17v4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-    ),
-  },
-  {
-    label: "Amazon Firestick & Fire TV",
-    sub: "Ready to sideload",
-    icon: (
-      <path d="M12 3v11m0 0-3-3m3 3 3-3M6 21h12M8 21c0-3 1.5-5 4-5s4 2 4 5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" stroke="currentColor" />
-    ),
-  },
+  ["Download the APK", "Tap any download button on this page. The file is called app-release.apk."],
+  ["Allow the install", "Open Settings › Apps › Special access › Install unknown apps and switch it on for your browser or file manager. Menu names vary a little between devices."],
+  ["Open the file", "Find app-release.apk in your Downloads folder or notifications and tap it."],
+  ["Press Install", "Confirm the Android prompt. It usually takes only a few seconds."],
+  ["Start watching", `Tap Open, or launch ${APP_NAME} from your app list.`],
 ];
 
 const faqs = [
-  {
-    q: "Is Cricfy TV really free to download?",
-    a: "Yes. Downloading and installing the APK costs nothing, with no paid trial or surprise fee to get started.",
-  },
-  {
-    q: "Is the Cricfy TV APK safe to install on my device?",
-    a: "Yes. The download button on this page links straight to our release APK with no extra installer wrappers, toolbars, or bundled adware.",
-  },
-  {
-    q: "Can I use Cricfy TV on Amazon Firestick or Fire TV?",
-    a: "Yes. You can sideload the exact same APK onto a Firestick or Fire TV using a file manager or Downloader app, then open it like any regular app.",
-  },
-  {
-    q: "Why isn’t Cricfy TV on the Google Play Store?",
-    a: "We share the app directly as an APK so new builds and fixes go out to Android phones, Google TV, and Firestick users at the same time.",
-  },
-  {
-    q: "How do I update Cricfy TV when a new version comes out?",
-    a: "The app checks for updates automatically whenever you open it. If a newer build is ready, you will see a prompt to update right inside the app.",
-  },
-  {
-    q: "Does Cricfy TV have a built-in TV guide (EPG)?",
-    a: "Yes. There is a built-in program guide so you can scroll through channels, see what is currently playing, and check upcoming programs.",
-  },
-  {
-    q: "My phone says “Install blocked.” How do I fix that?",
-    a: "That just means installs from your browser are switched off right now. Go to Settings › Apps › Special access › Install unknown apps, allow your browser or file manager, and tap the APK again.",
-  },
+  [`Is ${APP_NAME} free?`, "Yes. The APK is free to download and install. There’s no sign-up, trial period or hidden fee to open it."],
+  [`Does ${APP_NAME} work on Firestick?`, "It works on Firestick and Fire TV devices that run Fire OS. Install it with the Downloader app or a file manager. Newer Vega OS models, such as the Fire TV Stick 4K Select, can’t install APK files."],
+  ["Is this APK safe to download?", "Every download button here links straight to our own release file, app-release.apk, with no adware, toolbars or installer wrappers."],
+  ["Why isn’t it on the Google Play Store?", "We share the APK directly so fixes and new versions reach phones, TV boxes and Fire OS devices at the same time."],
+  ["What should I do if I see “Install blocked”?", "Android blocks apps from outside the store until you allow them. Turn on Install unknown apps for your browser or file manager, then open the APK again."],
+  ["Does the app have a TV guide (EPG)?", "Yes. The built-in guide shows what’s airing now and what’s scheduled next."],
+  ["How do I update the app?", "It checks for a newer version when you open it and prompts you if there is one."],
 ];
 
+const nav = [["features", "Features"], ["devices", "Devices"], ["install", "How to install"], ["faq", "FAQ"]];
+
+function Head({ eyebrow, title, children }) {
+  return (
+    <div className="section-head">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="section-title">{title}</h2>
+      {children && <p className="section-lede">{children}</p>}
+    </div>
+  );
+}
+
 export default function Home() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+
   return (
     <>
-      {/* Header */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+
       <header className="site-header">
         <div className="wrap">
           <a href="#top" className="brand-lockup">
-            <Image src="/Cricfy.webp" alt="Cricfy TV logo" width={38} height={38} className="logo-img" priority />
-            <span className="brand-name">Cricfy TV</span>
+            <Image src={LOGO} alt={`${APP_NAME} logo`} width={38} height={38} className="logo-img" priority />
+            <span className="brand-name">{APP_NAME}</span>
           </a>
           <nav className="header-nav" aria-label="Primary">
-            <a href="#features">Features</a>
-            <a href="#install">Install Guide</a>
-            <a href="#faq">FAQ</a>
+            {nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
-          <a className="header-cta" href={DOWNLOAD_URL}>
-            Download APK
-          </a>
+          <a className="header-cta" href={DOWNLOAD_URL}>Download APK</a>
         </div>
       </header>
 
       <main id="top">
-        {/* Hero */}
         <section className="hero">
-          <div className="wrap hero-inner">
-            <p className="eyebrow">Android • Google TV • Firestick</p>
-
-            <div className="hero-brand">
-              <Image src="/Cricfy.webp" alt="Cricfy TV app icon" width={84} height={84} className="logo-img" priority />
-              <h1 className="brand-name">Cricfy TV</h1>
-            </div>
-
-            <p className="hero-tagline">
-              A lightweight IPTV app made for smooth live TV on your phone, Google TV, and Firestick, all from one free APK.
-            </p>
-
-            <div className="hero-actions">
-              <a id="download" className="download-btn" href={DOWNLOAD_URL}>
-                <DownloadIcon />
-                Download APK Free
-              </a>
-              <p className="hero-meta">
-                <span>v3.4.2</span>
-                <span className="dot" />
-                <span>18 MB</span>
-                <span className="dot" />
-                <span>Updated Jul 2026</span>
+          <div className="wrap hero-split">
+            <div className="hero-copy">
+              <p className="eyebrow">Free download, no account needed</p>
+              <h1 className="hero-title">{APP_NAME} APK for Android, Google TV &amp; Firestick</h1>
+              <p className="hero-tagline">
+                Watch live TV on your phone or on the big screen with one small app.
+                Download it, install it and start browsing channels.
               </p>
+              <div className="hero-actions">
+                <a id="download" className="download-btn" href={DOWNLOAD_URL}>
+                  <Icon d={DOWNLOAD_ICON} />
+                  Download {APP_NAME} APK
+                </a>
+                <p className="hero-meta">
+                  <span>v{VERSION}</span><span className="dot" />
+                  <span>{SIZE}</span><span className="dot" />
+                  <span>Updated {UPDATED}</span>
+                </p>
+              </div>
             </div>
 
-            <div className="hero-art">
-            
-            </div>
+            <aside className="hero-spec-card" aria-label="APK details">
+              <div className="hero-spec-head">
+                <Image src={LOGO} alt={`${APP_NAME} app icon`} width={60} height={60} className="logo-img" priority />
+                <div>
+                  <p className="hero-spec-name">{APP_NAME}</p>
+                  <p className="hero-spec-sub">IPTV player for Android</p>
+                </div>
+              </div>
+              <ul className="spec-list">
+                {[["Version", `${VERSION} (${UPDATED})`], ["File size", SIZE], ["Requires", "Android 7.0+"], ["Price", "Free"], ["Category", "Live TV and IPTV"]].map(([k, v]) => (
+                  <li key={k}><span>{k}</span><strong>{v}</strong></li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
 
-        {/* Banner */}
         <div className="banner-red">
-          <p className="brand-name">Cricfy TV</p>
-          <p className="banner-sub">Free download • Single APK • Phones &amp; TVs</p>
+          <p className="brand-name">Get the APK directly, no Play Store needed</p>
+          <p className="banner-sub">TV guide, backup links and picture quality that adjusts to your connection</p>
         </div>
 
-        {/* About */}
         <section className="section" id="about">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">What it is</p>
-              <h2 className="section-title">Simple, dependable IPTV without the clutter</h2>
-            </div>
-
             <div className="about-grid">
               <div className="about-copy">
+                <p className="eyebrow">About the app</p>
+                <h2 className="section-title">What is {APP_NAME}?</h2>
                 <p>
-                  Cricfy TV is a free IPTV app for Android phones, tablets, Google TV boxes, and Amazon Firestick.
-                  Instead of juggling different downloads for every device in your house, one 18 MB APK handles them all.
-                  You get adaptive streaming that keeps up with your internet speed, backup links when a feed drops, and a full TV guide built right in.
+                  {APP_NAME} is a free IPTV app for Android. We made it for people who want to put on
+                  live TV without digging through messy menus. The same small file works on your phone,
+                  tablet and TV.
                 </p>
                 <p>
-                  Under the hood, every connection is locked down with SSL certificate pinning and root detection.
-                  You can switch between a straightforward channel list and a visual grid whenever you like, and updates arrive straight inside the app so you never have to hunt for a new APK yourself.
+                  It remembers how you like things set up, adjusts to slower connections and tries a
+                  backup link when a stream stops working. There’s no account to create.
                 </p>
               </div>
-
-              <div className="about-frame">
-                <p className="eyebrow">App details</p>
-                <ul style={{ listStyle: "none", marginTop: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                  <li style={{ display: "flex", justifyContent: "space-between", fontSize: "14.5px" }}>
-                    <span style={{ color: "var(--muted)" }}>App type</span>
-                    <strong>IPTV &amp; Live Streaming</strong>
-                  </li>
-                  <li style={{ display: "flex", justifyContent: "space-between", fontSize: "14.5px" }}>
-                    <span style={{ color: "var(--muted)" }}>Requires</span>
-                    <strong>Android 7.0 or newer</strong>
-                  </li>
-                  <li style={{ display: "flex", justifyContent: "space-between", fontSize: "14.5px" }}>
-                    <span style={{ color: "var(--muted)" }}>File size</span>
-                    <strong>18 MB</strong>
-                  </li>
-                  <li style={{ display: "flex", justifyContent: "space-between", fontSize: "14.5px" }}>
-                    <span style={{ color: "var(--muted)" }}>Cost</span>
-                    <strong>Free</strong>
-                  </li>
+              <div className="about-highlight">
+                <p className="eyebrow">Direct release</p>
+                <h3>Why we share the APK ourselves</h3>
+                <ul className="about-bullets">
+                  <li>Every device gets the same version at the same time</li>
+                  <li>No bundled installers or adware</li>
+                  <li>The app checks for updates when you open it</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Features */}
         <section className="section section--tint" id="features">
           <div className="wrap">
-            <div className="section-head center">
-              <p className="eyebrow">What you get</p>
-              <h2 className="section-title">Features built for everyday watching</h2>
-            </div>
-
+            <Head eyebrow="Features" title="What you get with the app">
+              Everything listed here comes in the same {SIZE} download. Nothing extra to unlock.
+            </Head>
             <div className="features-grid">
-              {features.map((f) => (
-                <div className="feature-card" key={f.title}>
-                  <div className="feature-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      {featureIcons[f.icon]}
-                    </svg>
-                  </div>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
+              {features.map(([title, text, d]) => (
+                <div className="feature-card" key={title}>
+                  <div className="feature-icon"><Icon d={d} /></div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Install steps */}
-        <section className="section" id="install">
+        <section className="section" id="devices">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Install guide</p>
-              <h2 className="section-title">How to download and install Cricfy TV APK</h2>
-              <p className="section-lede">
-                Since Cricfy TV isn’t listed on the Google Play Store, your phone will ask you to allow APK installs the first time.
-                Follow these quick steps and you’ll be set up in a minute.
+            <div className="compat-grid" style={{ marginTop: 0 }}>
+              {devices.map(([label, sub, d]) => (
+                <div className="compat-chip" key={label}>
+                  <span className="icon"><Icon d={d} /></span>
+                  <span>
+                    <p className="label">{label}</p>
+                    <p className="sub">{sub}</p>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="devices-caption">
+              <div>
+                <p className="eyebrow">Supported devices</p>
+                <h2 className="section-title">One APK for your phone and your TV</h2>
+              </div>
+              <p className="section-lede" style={{ marginTop: 0 }}>
+                You don’t need separate phone and TV versions. The layout adapts whether you’re on the
+                sofa with a remote or watching on your phone during a commute.
               </p>
             </div>
+          </div>
+        </section>
 
-            <ol className="steps-list">
-              {steps.map((s, i) => (
-                <li className="step" key={s.title}>
+        <section className="section section--tint" id="install">
+          <div className="wrap">
+            <Head eyebrow="Installation guide" title={`How to install ${APP_NAME} APK`}>
+              It takes a couple of minutes. Android asks you to allow the install the first time.
+            </Head>
+            <ol className="steps-grid">
+              {steps.map(([title, text], i) => (
+                <li className="step-card" key={title}>
                   <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.text}</p>
-                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </li>
               ))}
+              <li className="step-card step-card--tip">
+                <span className="step-num">TIP</span>
+                <h3>On a Firestick?</h3>
+                <p>Use the Downloader app to fetch the APK. This works on Fire OS models, not Vega OS ones.</p>
+              </li>
             </ol>
           </div>
         </section>
 
-        {/* Compatibility */}
-        <section className="section section--tint" id="compatibility">
-          <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Supported devices</p>
-              <h2 className="section-title">Runs on Android phones, Google TV, and Firestick</h2>
-              <p className="section-lede">
-                You don’t need a separate file for every gadget at home. This single APK installs cleanly on Android phones and tablets,
-                runs smoothly on Google TV and Android TV boxes, and sideloads easily onto Amazon Firestick and Fire TV.
-              </p>
-            </div>
-
-            <div className="compat-grid">
-              {compatDevices.map((d) => (
-                <div className="compat-chip" key={d.label}>
-                  <span className="icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      {d.icon}
-                    </svg>
-                  </span>
-                  <span>
-                    <p className="label">{d.label}</p>
-                    <p className="sub">{d.sub}</p>
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Conclusion */}
-        <section className="section section--conclusion">
-          <div className="wrap">
-            <div className="section-head center">
-              <p className="eyebrow">Get started</p>
-              <h2 className="section-title">Download Cricfy TV and start watching</h2>
-              <p className="section-lede">
-                No account setup, no Play Store hoops, and the same compact APK fits both your pocket and your living room TV.
-                Grab the latest version below.
-              </p>
-            </div>
-            <a className="download-btn" href={DOWNLOAD_URL}>
-              <DownloadIcon />
-              Download APK Free
-            </a>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="section section--tint" id="faq">
-          <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Need help?</p>
-              <h2 className="section-title">Common questions about Cricfy TV</h2>
-            </div>
-
+        <section className="section" id="faq">
+          <div className="wrap faq-split">
+            <Head eyebrow="FAQ" title="Questions people ask before installing" />
             <div className="faq-list">
-              {faqs.map((item) => (
-                <details className="faq-item" key={item.q}>
+              {faqs.map(([q, a]) => (
+                <details className="faq-item" key={q}>
                   <summary>
-                    {item.q}
-                    <span className="chev">
-                      <PlusIcon />
-                    </span>
+                    {q}
+                    <span className="chev"><Icon d="M12 5v14M5 12h14" size={12} /></span>
                   </summary>
-                  <p>{item.a}</p>
+                  <p>{a}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap">
+            <div className="cta-bar">
+              <div className="cta-bar-copy">
+                <p className="eyebrow">Ready when you are</p>
+                <h2 className="section-title">Download the latest {APP_NAME} APK</h2>
+                <p className="section-lede">Version {VERSION}, {SIZE}, free for Android 7.0+, Google TV and Fire OS devices.</p>
+              </div>
+              <a className="download-btn" href={DOWNLOAD_URL}>
+                <Icon d={DOWNLOAD_ICON} />
+                Download free APK
+              </a>
             </div>
           </div>
         </section>
@@ -432,25 +265,17 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <div className="footer-brand">
-            <Image src="/Cricfy.webp" alt="Cricfy TV logo" width={26} height={26} className="logo-img" />
-            Cricfy TV
+            <Image src={LOGO} alt="" width={26} height={26} className="logo-img" />
+            {APP_NAME}
           </div>
           <ul className="footer-links">
-            <li>
-              <a href="#features">Features</a>
-            </li>
-            <li>
-              <a href="#install">Install Guide</a>
-            </li>
-            <li>
-              <a href="#faq">FAQ</a>
-            </li>
+            {nav.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
           </ul>
         </div>
         <div className="wrap" style={{ marginTop: "22px" }}>
           <p className="footer-fine">
-            © {new Date().getFullYear()} Cricfy TV. Independent app, not affiliated with Google TV or Amazon Fire TV.
-            Product names are mentioned only to show device compatibility.
+            © {new Date().getFullYear()} {APP_NAME}. An independent app, not affiliated with Google or Amazon.
+            Their product names are used only to show which devices are compatible.
           </p>
         </div>
       </footer>
