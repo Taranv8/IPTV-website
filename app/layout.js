@@ -5,40 +5,42 @@ const siteUrl = "https://cricfytv.shop";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Cricfy tv – Download the Free IPTV App (APK)",
-    template: "%s | Cricfy tv",
+    default: "Cricfy TV APK Download – Free IPTV App for Android & Firestick",
+    template: "%s | Cricfy TV",
   },
   description:
-    "Download Cricfy tv free for Android phones, Google TV, and Amazon Firestick. A buffer‑free IPTV app with EPG, multiple stream sources, and OTA updates.",
+    "Download Cricfy TV APK free for Android, Google TV, and Firestick. Smooth live IPTV with a built-in TV guide, backup streams, and easy updates.",
   keywords: [
-    "Cricfy tv",
-    "Cricfy tv APK",
-    "Cricfy tv download",
-    "IPTV app for Android",
-    "IPTV app for Google TV",
-    "IPTV app for Firestick",
-    "download IPTV APK",
+    "Cricfy TV",
+    "Cricfy TV APK",
+    "Cricfy TV download",
+    "Cricfy TV for Firestick",
+    "Cricfy TV for Google TV",
+    "free IPTV app Android",
+    "IPTV APK download",
+    "live TV app for Android",
+    "Android TV IPTV app",
   ],
-  applicationName: "Cricfy tv",
-  authors: [{ name: "Cricfy tv" }],
-  creator: "Cricfy tv",
+  applicationName: "Cricfy TV",
+  authors: [{ name: "Cricfy TV" }],
+  creator: "Cricfy TV",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Cricfy tv",
-    title: "Cricfy tv – Download the Free IPTV App (APK)",
+    siteName: "Cricfy TV",
+    title: "Cricfy TV APK Download – Free IPTV App for Android & Firestick",
     description:
-      "Free IPTV app for Android phones, Google TV, and Amazon Firestick. Buffer‑free streaming, EPG, and automatic updates.",
+      "Get the latest Cricfy TV APK free for Android phones, Google TV, and Amazon Firestick. Built-in TV guide, backup stream links, and simple in-app updates.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Cricfy tv – Download the Free IPTV App (APK)",
+    title: "Cricfy TV APK Download – Free IPTV App for Android & Firestick",
     description:
-      "Free IPTV app for Android phones, Google TV, and Amazon Firestick. Buffer‑free streaming, EPG, and automatic updates.",
+      "Get the latest Cricfy TV APK free for Android phones, Google TV, and Amazon Firestick. Built-in TV guide, backup stream links, and simple in-app updates.",
   },
   robots: {
     index: true,
@@ -60,11 +62,13 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Cricfy tv",
+    name: "Cricfy TV",
     operatingSystem: "Android, Google TV, Fire OS",
     applicationCategory: "MultimediaApplication",
+    softwareVersion: "3.4.2",
+    fileSize: "18MB",
     description:
-      "Cricfy tv is a free IPTV streaming app for Android phones, Google TV, and Amazon Firestick. It offers buffer‑free playback, EPG, and secure OTA updates.",
+      "Cricfy TV is a free IPTV app for Android phones, tablets, Google TV, and Amazon Firestick with adaptive streaming, backup stream links, a built-in TV guide (EPG), and in-app updates.",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -80,34 +84,58 @@ export default function RootLayout({ children }) {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Is Cricfy tv free to download?",
+        name: "Is Cricfy TV really free to download?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Cricfy tv is completely free to download and install, with no purchase required to get started.",
+          text: "Yes. Downloading and installing the APK costs nothing, with no paid trial or surprise fee to get started.",
         },
       },
       {
         "@type": "Question",
-        name: "Is the Cricfy tv APK safe to install?",
+        name: "Is the Cricfy TV APK safe to install on my device?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. The APK on this page is served directly from our official download link and does not contain bundled adware.",
+          text: "Yes. The download button on this page links straight to our release APK with no extra installer wrappers, toolbars, or bundled adware.",
         },
       },
       {
         "@type": "Question",
-        name: "Does Cricfy tv work on Amazon Firestick?",
+        name: "Can I use Cricfy TV on Amazon Firestick or Fire TV?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Cricfy tv installs on Amazon Firestick and Fire TV devices using the same APK file, either sideloaded or via a file manager app.",
+          text: "Yes. You can sideload the exact same APK onto a Firestick or Fire TV using a file manager or Downloader app, then open it like any regular app.",
         },
       },
       {
         "@type": "Question",
-        name: "Why can't I find Cricfy tv on the Play Store?",
+        name: "Why isn’t Cricfy TV on the Google Play Store?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Cricfy tv is currently distributed as a direct APK download so updates can reach every supported device at the same time.",
+          text: "We share the app directly as an APK so new builds and fixes go out to Android phones, Google TV, and Firestick users at the same time.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I update Cricfy TV when a new version comes out?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The app checks for updates automatically whenever you open it. If a newer build is ready, you will see a prompt to update right inside the app.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does Cricfy TV have a built-in TV guide (EPG)?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. There is a built-in program guide so you can scroll through channels, see what is currently playing, and check upcoming programs.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "My phone says “Install blocked.” How do I fix that?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "That just means installs from your browser are switched off right now. Go to Settings › Apps › Special access › Install unknown apps, allow your browser or file manager, and tap the APK again.",
         },
       },
     ],
